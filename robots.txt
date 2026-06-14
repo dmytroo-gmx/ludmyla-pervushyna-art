@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://dmytroo-gmx.github.io/ludmyla-pervushyna-art/sitemap.xml

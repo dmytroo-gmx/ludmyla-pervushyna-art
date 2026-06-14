@@ -1,0 +1,455 @@
+:root {
+  --bg: #f5f0e6;
+  --surface: #fbf8f1;
+  --text: #2b2620;
+  --text-soft: #6b6358;
+  --accent: #8a4f2c;
+  --accent-soft: #c19874;
+  --border: #e6dfd0;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: opacity 0.2s ease;
+}
+
+a:hover { opacity: 0.7; }
+
+/* HERO (index) */
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 4rem 1.5rem;
+  background: linear-gradient(180deg, var(--surface) 0%, var(--bg) 100%);
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 6vw, 4.5rem);
+  margin-bottom: 1.8rem;
+  max-width: 900px;
+  letter-spacing: -0.01em;
+}
+
+.hero .tagline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+  color: var(--text-soft);
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+.hero .cta {
+  display: inline-block;
+  padding: 0.95rem 2.4rem;
+  background: var(--accent);
+  color: var(--surface);
+  border-radius: 2px;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: opacity 0.2s ease;
+}
+
+.hero .cta:hover { opacity: 0.85; }
+
+/* SECTIONS */
+section {
+  padding: 5rem 1.5rem;
+}
+
+.container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.container-wide {
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+h2 {
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  margin-bottom: 2.5rem;
+  text-align: center;
+}
+
+/* ABOUT */
+.about p {
+  font-size: 1.05rem;
+  margin-bottom: 1.3rem;
+  color: var(--text);
+}
+
+.about .byline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.4rem;
+  font-style: italic;
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* GALLERY */
+.gallery {
+  background: var(--surface);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 3rem;
+}
+
+@media (min-width: 600px) {
+  .grid { grid-template-columns: repeat(2, 1fr); gap: 2.5rem; }
+}
+
+@media (min-width: 960px) {
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
+}
+
+.card {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card a {
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 24px -12px rgba(43, 38, 32, 0.18);
+}
+
+.card-image {
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  background: var(--border);
+}
+
+.card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.card:hover .card-image img {
+  transform: scale(1.03);
+}
+
+.card-body {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card h3 {
+  font-size: 1.45rem;
+  margin-bottom: 0.7rem;
+}
+
+.card .desc {
+  margin-bottom: 1.2rem;
+  color: var(--text-soft);
+  font-size: 0.93rem;
+  flex: 1;
+}
+
+.card .price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+.card .more {
+  align-self: flex-start;
+  font-size: 0.85rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-bottom: 1px solid var(--accent-soft);
+  padding-bottom: 2px;
+}
+
+/* CONTACT */
+.contact {
+  text-align: center;
+}
+
+.contact p {
+  font-size: 1.1rem;
+  color: var(--text-soft);
+  margin-bottom: 2.5rem;
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.contact-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+@media (min-width: 600px) {
+  .contact-buttons { flex-direction: row; justify-content: center; }
+}
+
+.contact-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 1rem 2.2rem;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.95rem;
+  min-width: 220px;
+  letter-spacing: 0.04em;
+  transition: all 0.25s ease;
+}
+
+.contact-btn:hover {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem 1.5rem;
+  color: var(--text-soft);
+  font-size: 0.85rem;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+footer p { margin: 0.3rem 0; }
+
+/* PAINTING PAGE */
+.painting-nav {
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.painting-nav a {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  color: var(--text-soft);
+}
+
+.painting-nav a:hover {
+  color: var(--accent);
+  opacity: 1;
+}
+
+.painting-page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 3rem 1.5rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+}
+
+@media (min-width: 800px) {
+  .painting-page {
+    grid-template-columns: 5fr 4fr;
+    gap: 3.5rem;
+    padding-top: 4rem;
+  }
+}
+
+.painting-image {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.painting-image img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.painting-info h1 {
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  margin-bottom: 1.2rem;
+}
+
+.painting-info .price {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 2rem;
+  color: var(--accent);
+  margin-bottom: 2rem;
+}
+
+.painting-info .description {
+  font-size: 1.02rem;
+  margin-bottom: 2rem;
+  color: var(--text);
+}
+
+.painting-info .description p {
+  margin-bottom: 1rem;
+}
+
+.painting-info .specs {
+  font-size: 0.92rem;
+  color: var(--text-soft);
+  margin-bottom: 1.2rem;
+  padding: 1.2rem 1.4rem;
+  background: var(--surface);
+  border-left: 3px solid var(--accent-soft);
+  line-height: 1.8;
+}
+
+.painting-info .delivery {
+  font-size: 0.95rem;
+  color: var(--text-soft);
+  margin-bottom: 2rem;
+  font-style: italic;
+}
+
+.painting-info .buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+@media (min-width: 500px) {
+  .painting-info .buttons {
+    flex-direction: row;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 2rem;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  border: 1px solid transparent;
+  flex: 1;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--surface);
+}
+
+.btn-primary:hover {
+  opacity: 0.85;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--accent);
+  color: var(--surface);
+  border-color: var(--accent);
+  opacity: 1;
+}
+
+/* GALLERY SECTION on painting page */
+.gallery-section {
+  background: var(--surface);
+  padding: 4rem 1.5rem 5rem;
+  border-top: 1px solid var(--border);
+}
+
+.gallery-section h2 {
+  text-align: center;
+  margin-bottom: 2.5rem;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+}
+
+.thumb-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.9rem;
+}
+
+.thumb-grid a {
+  display: block;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  transition: opacity 0.2s ease;
+}
+
+.thumb-grid img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+  display: block;
+}
+
+.thumb-grid a:hover {
+  opacity: 1;
+}
+
+.thumb-grid a:hover img {
+  transform: scale(1.05);
+}
